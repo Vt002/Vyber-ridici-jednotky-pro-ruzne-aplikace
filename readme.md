@@ -1,5 +1,4 @@
-[Co dodělat ]: #
-[pojmy ]: #
+
 
 # Výběr řídící jednotky pro různé aplikace
 
