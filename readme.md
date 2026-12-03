@@ -4,117 +4,72 @@
 
 $${\color{#FFA500}E9 \space \color{#4682B4}A1 }$$
 
-## Cíle
-
-- **Kategorizovat a porovnat** architektury řídicích systémů (MCU, MPU, embedded systémy, PLC, iPC, programovatelná relé) podle výkonu, paměti, determinismu a spolehlivosti.
-- **Analyzovat provozní prostředí a vnější vlivy** (krytí IP, teplotní rozsah, EMC rušení, vibrace) a stanovit požadavky na mechanickou a elektrickou odolnost hardware.
-- **Sestavit I/O bilanci** a navrhnout optimální řídicí jednotku z reálných katalogů výrobců pro konkrétní průmyslovou či IoT aplikaci včetně projektové rezervy.
-- **Vypracovat vícekriteriální rozhodovací matici** a obhájit zvolenou platformu z technického a ekonomického hlediska (pořizovací cena, náročnost vývoje, údržba a spolehlivost).
-- **Provést kritický technický audit (troubleshooting)** nevhodného návrhu řízení, identifikovat bezpečnostní a provozní rizika a navrhnout certifikované řešení v souladu s průmyslovými standardy.
-
-## Ověření cílů
-
-Výběr řídící jednotky pro různé aplikace
-
-1. Příklady řídících jednotek
-2. Jejich základní vlastnosti z hlediska výpočetního výkonu a velikosti paměťového prostoru
-3. A z hlediska odolnosti
-4. Příklady použití v praxi (kde se používají MCU, a kde ř. j. s MPU)
-
-<!--
-1. Správné vysvětlení pojmů, architektur a zkratek z oblasti řídicích systémů. 
-2. Schopnost posoudit vliv prostředí na výběr hardwaru a dešifrovat IP kód. 
-3. Vypracování rozhodovací matice pro volbu vhodné platformy (MCU vs. PLC vs. iPC). 
-4. Návrh konkrétní konfigurace řídicí jednotky na základě zadané I/O bilance a provozních podmínek. 
-5. Kritická technická oponentura (audit) nevhodně navrženého řešení. 
--->
-
-
----
-
-## Úlohy
-
 
 ### 1. Základní pojmy a architektury řídicích jednotek
 
-*Časová dotace: 10–15 minut | Úvodní orientační úloha*
-
 Doplňte do níže uvedené tabulky význam zkratek, základní princip a typický příklad reálného nasazení nebo zástupce:
 
-| Zkratka / Pojem          | Co zkratka znamená (česky / anglicky) | Základní charakteristika (architektura, kde běží program)                                            | Typický zástupce (konkrétní rodina / model) | Příklad reálného nasazení                |
-| :----------------------- | :------------------------------------ | :--------------------------------------------------------------------------------------------------- | :------------------------------------------ | :--------------------------------------- |
-| **MCU**                  |                                       | Integrovaný čip (CPU + RAM + Flash na jednom substrátu), deterministický běh bez OS nebo RTOS        | např. ESP32, PIC16LF1xxx, RP2040            |                                          |
-| **MPU**                  |                                       | Samostatný procesor vyžadující externí RAM a úložiště, zpravidla běží plnohodnotný OS (Linux)        |                                             |                                          |
-| **Embedded**             |                                       |                                                                                                      | Embedded PLC, Embedded PC                   | Bílá technika, bankomaty, regulace kotlů |
-| **PLC**                  |                                       | Průmyslový automat pro cyklické deterministické řízení procesů, vysoká odolnost, modulární/kompaktní |                                             |                                          |
-| **iPC**                  |                                       |                                                                                                      |                                             |                                          |
-| **Programovatelné relé** |                                       | Zjednodušené kompaktní PLC pro méně náročné úlohy, nahrazuje časovací relé a stykačové kombinace     |                                             |                                          |
+| Zkratka / Pojem          | Co zkratka znamená (česky/anglicky) | Základní charakteristika (architektura, kde běží program)                                 | Typický zástupce                  | Příklad nasazení                           |
+| :----------------------- | :---------------------------------- | :---------------------------------------------------------------------------------------- | :-------------------------------- | ------------------------------------------ |
+| **MCU**                  |  Microcontroller Unit (Mikrořadič)   | Integrovaný čip (CPU + RAM + Flash na jednom křemíku), deterministický běh bez OS / RTOS  | např. ESP32, PIC16LF1xxx, RP2040  |Senzory, domácí spotřebiče, hračky |
+| **MPU**                  |  Microprocessor Unit (Mikroprocesor)| Samostatný procesor vyžadující externí RAM a úložiště, často běží plnohodnotný OS (Linux) |  ARM Cortex-A (např. Raspberry Pi), Intel Core |Tablety, pokročilé brány (IoT gateways), počítače |
+| **Embedded**             |  Vestavěný systém |Účelově zaměřený počítačový systém kombinující hardware (MCU/MPU) a software pro specifickou úlohu | Embedded PLC, embedded PC         | Bílá technika, bankomaty, plynové kotle... |
+| **PLC**                |  Programmable Logic Controller (Programovatelný logický automat)| Průmyslový automat pro cyklické řízení procesů, vysoká odolnost, modulární/kompaktní      | SIMATIC S7-1200/1500  |Průmyslové linky, výrobní stroje, robotika     |
+| **iPC**                  |Industrial PC (Průmyslový počítač) |Počítač v průmyslovém provedení, vysoká výkonnost, x86/ARM architektura, běží průmyslový OS |Siemens SIMATIC IPC, Beckhoff |Vizualizace (HMI/SCADA), náročný sběr dat|
+| **Programovatelné relé** |Smart relay / Programovatelné relé | Zjednodušené malé PLC pro méně náročné úlohy (nahrazuje časovače a relé)                  | např. Siemens LOGO!, Eaton easyE4 | Ovládání osvětlení, menší vzduchotechnika, brány    |
 
 > :key: **Vysvětlení pojmů a odborné zdroje:**
-> - **SoC (System on Chip):** Integrovaný obvod sdružující všechny klíčové elektronické obvody a komponenty celého počítače či elektronického systému na jediném křemíkovém čipu. 
-> 	 Systém na čipu. *Wikipedie: Otevřená encyklopedie* [online]. San Francisco (CA): Wikimedia Foundation, 2024, 2024-06-07 [cit. 2026-09-17]. Dostupné z: https://cs.wikipedia.org/wiki/Syst%C3%A9m_na_%C4%8Dipu
-> - **DSP (Digital Signal Processor):** Specializovaný mikroprocesor architektury Harvard optimalizovaný pro matematické výpočty v reálném čase (rychlá Fourierova transformace FFT, filtrace šumu, digitální vektorové řízení střídavých motorů). 
-> 	Digitální signálový procesor. In: _Wikipedia: otevřená encyklopedie_ [online]. St. Petersburg (Florida): Wikimedia Foundation, 2006, poslední editace 28. 2. 2026 [cit. 2026-09-14]. Dostupné z: [Digitální signálový procesor – Wikipedie](https://cs.wikipedia.org/wiki/Digit%C3%A1ln%C3%AD_sign%C3%A1lov%C3%BD_procesor)
-> - **FPGA (Field-Programmable Gate Array):** Programovatelné logické hradlové pole, jehož vnitřní struktura logických bloků a propojení je konfigurovatelná až u zákazníka. Umožňuje masivní paralelní zpracování s hardwarovou latencí v řádu nanosekund. 
-> 	Programovatelné hradlové pole. *Wikipedie: Otevřená encyklopedie* [online]. San Francisco (CA): Wikimedia Foundation, 2024, 2024-01-10 [cit. 2026-09-17]. Dostupné z: https://cs.wikipedia.org/wiki/Programovateln%C3%A9_hradlov%C3%A9_pole
+> - **SoC (System on Chip):** Čip integrující CPU, GPU, paměť i bezdrátové moduly (např. Wi-Fi/BT) na jediném substrátu (např. v telefonech, ESP32).
+> - **DSP (Digital Signal Processor):** Specializovaný procesor s architekturou optimalizovanou pro bleskové matematické operace (filtrace zvuku, FFT, řízení motorů).
+> - **FPGA (Field-Programmable Gate Array):** Programovatelné hradlové pole umožňující vytvořit libovolný digitální obvod přímo na hardwarové úrovni s nulovou programovou latencí.
+> Programovatelné hradlové pole. In: _Wikipedia: otevřená encyklopedie_ [online]. St. Petersburg (Florida): Wikimedia Foundation, 2005, poslední editace 10. 1. 2024 [cit. 2026-09-14]. Dostupné z: [https://cs.wikipedia.org/wiki/Programovateln%C3%A9_hradlov%C3%A9_pole](https://cs.wikipedia.org/wiki/Programovateln%C3%A9_hradlov%C3%A9_pole)
+> Systém na čipu. In: _Wikipedia: otevřená encyklopedie_ [online]. St. Petersburg (Florida): Wikimedia Foundation, 2007, poslední editace 7. 6. 2024 [cit. 2026-09-14]. Dostupné z: [https://cs.wikipedia.org/wiki/Syst%C3%A9m_na_%C4%8Dipu](https://cs.wikipedia.org/wiki/Syst%C3%A9m_na_%C4%8Dipu)
+>Digitální signálový procesor. In: _Wikipedia: otevřená encyklopedie_ [online]. St. Petersburg (Florida): Wikimedia Foundation, 2006, poslední editace 28. 2. 2026 [cit. 2026-09-14]. Dostupné z: [https://cs.wikipedia.org/wiki/Digit%C3%A1ln%C3%AD_sign%C3%A1lov%C3%BD_procesor](https://cs.wikipedia.org/wiki/Digit%C3%A1ln%C3%AD_sign%C3%A1lov%C3%BD_procesor)
 
-
-<details>
-<summary> :bulb: Tip k doplnění tabulky: </summary>
-<p>Zaměřte se na čas náběhu a architekturu: U MCU je kód ve vnitřní paměti Flash procesoru a vykonává se okamžitě po přivedení napájení (řádově milisekundy). U systémů s MPU a iPC musí BIOS/bootloader nejprve zavést jádro operačního systému (OS Linux, Windows) z disku/eMMC/SD karty do operační paměti RAM, což trvá desítky sekund.</p>
-</details>
-
-:star2: **Bonusová otázka k úloze 1:**
-Proč se u kritických aplikací v letectví (např. systém řízení letu Fly-by-Wire) nebo v jaderné energetice stále upřednostňují jednoduché deterministické mikrořadiče s několika desítkami kilobajtů paměti nebo obvody FPGA před moderními vícejádrovými gigahertzovými procesory s gigabajty RAM?
-
-*Vaše odpověď:*
-`...`
-
----
 
 ### 2. Parametry, paměti a provozní odolnost (IP krytí)
-
-*Časová dotace: max. 15 minut | Mírně náročnější úloha propojující parametry a praxi*
 
 1. **Typy pamětí v řídicích jednotkách:**
    - Doplňte porovnání pamětí z hlediska stálosti dat a rychlosti:
      - **RAM:** 
-	     - Je volatilní (energeticky závislá)? `[Ano / Ne]`
-	     - Rychlost zápisu: `...` 
-	     - K čemu se využívá v PLC/MCU: `...`
+	     - Je volatilní (energeticky závislá)? **ANO**
+	     - Rychlost zápisu: **EXTREMĚ VYSOKÁ** 
+	     - K čemu se využívá v PLC/MCU: **Ukládání proměnných, stavů a dat aktuálního běhu programu (pracovní paměť)**
      - **Flash (ROM):** 
-	     - Je volatilní? `[Ano / Ne]`
-	     - K čemu se využívá v PLC/MCU: `...`
+	     - Je volatilní? **NE**
+	     - K čemu se využívá v PLC/MCU: **Ukládání samotného uživatelského programu, firmwaru a trvalých dat.**
      - **EEPROM / NVRAM:** 
-	     - Je volatilní? `[Ano / Ne]`
-	     - K čemu se využívá v PLC/MCU: `...`
+	     - Je volatilní? **NE**
+	     - K čemu se využívá v PLC/MCU: **Ukládání konfiguračních parametrů, nastavení a dat, která je nutné uchovat i po vypnutí napájení (remanentní data).**
    - *Otázka z praxe:* Kam se v průmyslovém PLC ukládají aktuální provozní proměnné (např. čítače vyrobených kusů nebo motohodiny), aby se při nečekaném výpadku napájení neztratily (tzv. remanentní / retain data)?
-     - Odpověď: `...`
+     - Odpověď: **Do remanentní paměti (např. EEPROM, FRAM, nebo do RAM zálohované superkondenzátorem či baterií).**
 
 2. **Reálný čas a determinismus (Hard vs. Soft Real-Time):**
    - Proč pro reakci na nouzové zastavení lisu (požadavek reakce do 5 ms) použijeme PLC či mikrokontrolér s RTOS, a nikoliv běžné Raspberry Pi s operačním systémem Raspberry Pi OS (standardní Linux)?
-     - Odpověď: `...`
+     - Odpověď: **Běžný operační systém (jako je Raspberry Pi OS) je preemptivní multi-taskingový systém, který rozděluje výkon mezi mnoho procesů na pozadí (správa paměti, síťový provoz). To může způsobit neočekávanou prodlevu (latenci) v řádu desítek milisekund. Pro bezpečnostní funkce, jako je nouzové zastavení lisu (požadavek do 5 ms), je nutný deterministický systém (Hard Real-Time), který zaručuje přesný časový limit odezvy bez výkyvů.**
 
 3. **Odolnost vůči vlivům prostředí a dešifrování kódu IP:**
    - Dešifrujte kód **IP68**:
-     - První číslice (6): `...`
-     - Druhá číslice (8): `...`
+     - První číslice (6): **Úplná ochrana před vniknutím prachu (prachotěsné).**
+     - Druhá číslice (8): **Ochrana proti nepřetržitému ponoření do vody za podmínek určených výrobcem.**
    - Jaké minimální krytí IP musí mít rozváděč umístěný ve venkovním nekrytém prostředí, kde na něj přímo dopadá déšť a fouká polétavý prach?
-     - Označte správnou volbu: `[ ] IP20` | `[ ] IP44` | `[ ] IP65` | `[ ] IP00`
-     - Zdůvodnění: `...`
+     - Označte správnou volbu: `[ ] IP20` | `[ ] IP44` | **[X] IP65** | `[ ] IP00`
+     - Zdůvodnění: **Zdůvodnění: Stupeň IP65 zaručuje úplnou ochranu proti prachu (6) a ochranu proti tryskající vodě ze všech směrů (5), což spolehlivě odolá dešti a polétavému prachu ve venkovním prostředí.**
 
 4. **Konstrukční rozdíly kancelářského PC vs. průmyslového iPC:**
    - Vyberte a doplňte hlavní odlišnosti:
      - *Chlazení:* 
-	     - Kancelářské PC: `...` 
-	     - vs. iPC: `...`
+	     - Kancelářské PC: **Aktivní chlazení pomocí ventilátorů** 
+	     - vs. iPC: **Pasivní chlazení s masivním žebrováním, hermeticky uzavřené proti prachu.**
      - *Napájecí napětí a filtrace:* 
-	     - Kancelářské PC: `...` 
-	     - vs. iPC: `...`
-     - *Odolnost proti otřesům a vibracím:* `...`
+	     - Kancelářské PC: **Standardní síťové napětí 230 V AC přes běžný zdroj** 
+	     - vs. iPC: **Průmyslový standard 24 V DC s robustní filtrací proti elektromagnetickému rušení (EMI) a výkyvům napětí.**
+     - *Odolnost proti otřesům a vibracím:*
+     - Kancelářské PC: **Nízká, kvůli HDD**
+     - vs. iPC : **Vysoká mechanická odolnost, kvůli SSD**
      - *Způsob montáže:* 
-	     - Kancelářské PC: na stůl/pod stůl 
-	     - vs. iPC: `...`
+	     - Kancelářské PC: **na stůl/pod stůl** 
+	     - vs. iPC: **Na DIN lištu, do panelu**
 
 > :key: **Vysvětlení pojmů a odborné zdroje:**
 > - **Determinismus (Real-Time):** Vlastnost systému, která zaručuje, že odezva na vstupní událost proběhne vždy v přesně definovaném a předvídatelném čase (deadline). V *Hard Real-Time* systémech znamená nedodržení časového limitu fatální havárii celého procesu. 
@@ -123,22 +78,8 @@ Proč se u kritických aplikací v letectví (např. systém řízení letu Fly-
 > 	ČESKÝ NORMALIZAČNÍ INSTITUT. *ČSN EN 60529 (33 0330) Stupně ochrany krytem (krytí - IP kód)*. Praha: Český normalizační institut, 1993. Třídící znak 330330.
 > - **Remanentní paměť (Retain):** Paměťový prostor v PLC, jehož obsah zůstává zachován i po přerušení napájecího napětí (využívá zálohovací baterii, superkondenzátor nebo zápis do FRAM/MRAM/EEPROM).
 
-<details>
-<summary> :bulb: Tip k otázce determinismu: </summary>
-<p>Běžný Linux je <b>preemptivní víceúlohový systém</b>, který se snaží spravedlivě rozdělit čas procesoru mezi stovky procesů. Může se stát, že kvůli obsluze disku, správě paměti nebo síťovému provozu se proces řízení pozdrží na desítky milisekund. PLC naproti tomu vykonává cyklus v pevném taktu bez zpoždění vyvolaného aplikacemi na pozadí.</p>
-</details>
-
-:star2: **Bonusová otázka k úloze 2:**
-Co označuje doplňkové písmeno **K** v kódu krytí **IP69K** a v jakém průmyslovém odvětví je toto krytí bezpodmínečně vyžadováno?
-
-*Vaše odpověď:*
-`...`
-
----
 
 ### 3. Rozhodovací matice platforem (MCU vs. PLC vs. iPC) 
-
-*Časová dotace: 20–25 minut | :bangbang: Klasifikovaná inženýrská úloha na známky*
 
 Jste v pozici nezávislého konzultanta automatizace. Tři různí zákazníci požadují navrhnout optimální kategorii řízení.
 
@@ -153,44 +94,27 @@ Jste v pozici nezávislého konzultanta automatizace. Tři různí zákazníci p
 #### Váš úkol:
 Vyplňte rozhodovací matici. Jako vzor poslouží vyplněný sloupec pro **Vzorovou aplikaci 0**. Přiřaďte každé aplikaci nejvhodnější platformu (**MCU / Embedded SoC**, **Kompaktní/modulární PLC**, **Průmyslové PC – iPC**) a doplňte multikriteriální posouzení:
 
-| Kritérium hodnocení                                                                                   | **Vzorová aplikace 0 (Vjezdová závora - VZOR)**                                                                                                                                                                           | Aplikace A (Pokojový termostat) | Aplikace B (Balicí linka) | Aplikace C (Kamerová kontrola svarů) |
-| :---------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------ | :------------------------ | :----------------------------------- |
-| **Doporučená platforma** *(MCU / PLC / iPC)*                                                          | **Programovatelné relé / kompaktní PLC** *(např. Siemens LOGO!, Eaton easyE4)*                                                                                                                                            | `...`                           | `...`                     | `...`                                |
-| **Pořizovací cena HW na 1 kus** *(nízká < 500 Kč / střední 5–30 tis. Kč / vysoká > 50 tis. Kč)*       | **Střední** *(cca 3 500 – 6 000 Kč)*                                                                                                                                                                                      | `...`                           | `...`                     | `...`                                |
-| **Primární programovací jazyk** *(C/C++/MicroPython vs. IEC 61131-3 ST/LAD vs. Python/C#/C++ pod OS)* | **FBD / LAD** *(grafické funkční bloky nebo liniové schéma dle IEC 61131-3)*                                                                                                                                              | `...`                           | `...`                     | `...`                                |
-| **Klíčový technický argument pro volbu** *(např. spotřeba, determinismus, grafický výkon)*            | Montáž přímo na DIN lištu v rozváděči, integrovaný displej pro nastavení časovačů přímo na místě, robustní reléové výstupy pro motor a semafor, napájení 24 V DC / 230 V AC bez nutnosti vývoje vlastního plošného spoje. | `...`                           | `...`                     | `...`                                |
-| **Hlavní riziko při volbě špatné platformy** *(proč by neuspěly ostatní dvě varianty)*                | **MCU:** Nutnost vývoje vlastní desky, nízká odolnost vůči venkovnímu rušení a obtížný servis údržbou.<br>**iPC:** Zbytečně extrémní cena (> 30 tis. Kč), dlouhý start po výpadku napájení a vysoká spotřeba.             | `...`                           | `...`                     | `...`                                |
+# Rozhodovací matice platforem (MCU vs. PLC vs. iPC)
 
-> **Kritéria hodnocení úlohy 3 (bodování a známka):**
-> - :bangbang: **Správnost technického přiřazení platforem (30 %):** Stoprocentně logické a obhajitelné přiřazení všech 3 technologií.
-> - :bangbang: **Inženýrská a ekonomická argumentace (40 %):** Zohlednění ekonomiky sériovosti (kusová vs. masová výroba), spotřeby energie, náročnosti vývoje a schopností servisního personálu.
-> - :bangbang: **Analýza rizik nevhodné platformy (30 %):** Věcné zdůvodnění, proč je v daném případě jiná platforma neefektivní, příliš drahá nebo neschopná úlohu odbavit.
+| Kritérium hodnocení | Vzorová aplikace 0 (Vjezdová závora - VZOR) | Aplikace A (Pokojový termostat) | Aplikace B (Balicí linka) | Aplikace C (Kamerová kontrola svarů) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Doporučená platforma (MCU / PLC / iPC)** | Programovatelné relé / kompaktní PLC (např. Siemens LOGO!, Eaton easyE4). | **Mikrokontrolér / Embedded SoC** (např. ESP32, nRF52, STM32) | **Kompaktní / modulární PLC** (např. Siemens S7-1200, Schneider Electric Modicon) | **Průmyslové PC (iPC)** s podporou GPU (např. Advantech, průmyslové IPC s NVIDIA grafikou) |
+| **Pořizovací cena HW na 1 kus** | Střední (cca 3 500 – 6 000 Kč) | **Nízká** (< 500 Kč) | **Střední** (5–30 tis. Kč) | **Vysoká** (> 50 tis. Kč) |
+| **Primární programovací jazyk** | FBD / LAD (grafické funkční bloky nebo liniové schéma dle IEC 61131-3) | **C / C++ / MicroPython** | **IEC 61131-3 ST / LAD** (příčkový diagram) | **Python / C++** (pod OS Linux / Windows) |
+| **Klíčový technický argument pro volbu** | Montáž přímo na DIN lištu v rozváděči, integrovaný displej pro nastavení časovačů přímo na místě, robustní reléové výstupy pro motor a semafor, napájení 24 V DC / 230 V AC bez nutnosti vývoje vlastního plošného spoje. | **Ultra nízká spotřeba pro bateriový provoz, integrovaná bezdrátová konektivita (Wi-Fi/ZigBee), nízká kusová cena při sériové výrobě 10 000 ks/rok.** | **Spolehlivý průmyslový real-time chod 24/7, modulární rozšíření pro 28 snímačů a 14 ventilů, diagnostické LED pro rychlý servis elektrikářem.** | **Extrémní výpočetní výkon pro zpracování 4K obrazu z GigE kamer a běh neuronové sítě v reálném čase, propojení se SQL databází / MES.** |
+| **Hlavní riziko při volbě špatné platformy (proč by neuspěly ostatní dvě varianty)** | MCU: Nutnost vývoje vlastní desky, nízká odolnost vůči venkovnímu rušení a obtížný servis údržbou.<br>iPC: Zbytečně extrémní cena (> 30 tis. Kč), dlouhý start po výpadku napájení a vysoká spotřeba. | **PLC:** Neumí běžet na baterie, příliš velké rozměry, chybí bezdrátové IoT standardy a podpora e-ink.<br>**iPC:** Extrémní spotřeba (vyžaduje síť), vysoká cena, těžkopádný OS. | **MCU:** Chybí průmyslové krytí, galvanické oddělení 24 V I/O, svorkovnice pro elektrikáře a certifikace.<br>**iPC:** Riziko pádů OS, nevhodné do prašného prostředí haly, chybí přímé nativní I/O svorky. | **MCU:** Zcela nedostatečný výkon pro 4K video a AI, chybí OS a podpora pro GigE kamery.<br>**PLC:** Nedokáže paralelně zpracovávat obraz z kamer ani trénovat/spouštět komplexní neuronové sítě. |
 
 > :key: **Vysvětlení pojmů a odborné zdroje:**
 > - **Norma ČSN EN 61131-3:** Mezinárodní standard pro programovací jazyky PLC automatů. Definuje dva textové jazyky (ST – strukturovaný text, IL – seznam instrukcí) a tři grafické jazyky (LD – příčkový diagram / kontaktní schéma, FBD – funkční blokové schéma, SFC – sekvenční funkční schéma).
 > 	ČESKÝ NORMALIZAČNÍ INSTITUT. *ČSN EN 61131-3 ed. 3 (18 0080) Programovatelné řídicí jednotky - Část 3: Programovací jazyky*. Praha: Úřad pro technickou normalizaci, metrologii a státní zkušebnictví, 2014. Třídící znak 180080.
 > - **GigE Vision:** Komunikační standard rozhraní pro průmyslové kamery využívající gigabitový Ethernet, umožňující přenos nekomprimovaného videa vysokou rychlostí na velké vzdálenosti.
 
-<details>
-<summary> :bulb: Tip pro Aplikaci A vs. B vs. C: </summary>
-<p>U aplikace A rozhoduje kusová cena a odběr proudu z baterie (PLC ani iPC z baterie nerozběhnete). U aplikace B potřebujete vyměnitelný modul na DIN lištu s diagnostickými LED, který přeprogramuje běžný údržbář v jazyce LAD. U aplikace C potřebujete obrovský výpočetní výkon pro AI a ovladače pro průmyslové kamery, což MCU ani běžné PLC nezvládne.</p>
-</details>
 
-:star2: **Bonusová otázka k úloze 3:**
-Co je to tzv. **SoftPLC** a jak umožňuje průmyslovému PC (iPC) kombinovat výhody operačního systému Windows/Linux a deterministického řízení reálného času v jediném fyzickém počítači?
-
-*Vaše odpověď:*
-`...`
-
----
-
-### 4. Návrh a konfigurace řídicí jednotky pro čerpací stanici
-
-*Časová dotace: 25–30 minut | :bangbang: Klasifikovaná inženýrská úloha na známky*
+# 4. Návrh a konfigurace řídicí jednotky pro čerpací stanici
 
 Jste v roli projektanta automatizace. Zákazník poptává zhotovení řízení pro obecní přečerpávací stanici odpadních vod.
 
-#### Zadání technologického procesu a periferií:
+## Zadání technologického procesu a periferií:
 - **Snímače a vstupy:**
   - 3× plovákový hladinový spínač (havarijní spodní hladina proti chodu nasucho, zapínací hladina, havarijní přepad) – bezpotenciálový kontakt spínající 24 V DC.
   - 1× hydrostatická ponorná sonda výšky hladiny v jímce – výstupní signál 4–20 mA.
@@ -204,42 +128,58 @@ Jste v roli projektanta automatizace. Zákazník poptává zhotovení řízení 
 - **Provozní podmínky:**
   - Venkovní nekrytý terén, rozváděč vystavený dešti, prachu a teplotám v rozmezí **-20 °C až +45 °C**.
 
-#### Váš úkol:
+---
 
-1. **Sestavte tabulku I/O bilance** a spočtěte celkový počet signálů. Připočtěte rezervu min. 20 % pro budoucí rozšíření:
+## 1. I/O bilance
 
-| Typ signálu | Požadavek aplikace (kusy) | Popis signálů v aplikaci | Počet po započtení rezervy (+20 %) |
-| :--- | :--- | :--- | :--- |
-| **Digitální vstup (DI)** | `...` | `...` | `...` |
-| **Digitální výstup (DO) – reléový** | `...` | `...` | `...` |
-| **Digitální výstup (DO) – tranzistorový** | `...` | `...` | `...` |
-| **Analogový vstup (AI)** | `...` | `...` | `...` |
-| **Analogový výstup (AO)** | `...` | `...` | `...` |
+| Typ signálu | Požadavek aplikace (kusy) | Popis signálu v aplikaci | Počet po započtení rezervy (+20 %) |
+| :--- | :---: | :--- | :---: |
+| **Digitální vstup (DI)** | 4 | 3× plovákový hladinový spínač + 1× poruchový kontakt termistorového relé | 5 |
+| **Digitální výstup (DO) – reléový** | 2 | 2× spínání cívek stykačů hlavního a záložního čerpadla | 3 |
+| **Digitální výstup (DO) – tranzistorový** | 1 | 1× opticko-akustický výstražný maják 24 V DC | 2 |
+| **Analogový vstup (AI)** | 1 | 1× hydrostatická ponorná sonda výšky hladiny, signál 4–20 mA | 2 |
+| **Analogový výstup (AO)** | 1 | 1× řízení otáček frekvenčního měniče hlavního čerpadla, signál 0–10 V | 2 |
 
-2. **Výběr konkrétního hardwaru z katalogu výrobce:**
-   - Navrhněte konkrétní přístroj z praxe (např. *Siemens LOGO! 24RCE + rozšiřující moduly*, *Siemens S7-1200 CPU 1212C/1214C DC/DC/RLY*, *Schneider Modicon M221*, *Eaton easyE4-UC-12RC1*, *WAGO 750*, případně průmyslový IoT kontrolér typu *UniPi Neuron*).
-   - Uveďte:
-     - Výrobce a přesný model CPU: `...`
-     - Objednací kód (Part Number / Order Code): `...`
-     - Rozšiřující moduly (pokud jsou nutné pro AI 4–20 mA nebo AO 0–10 V): `...`
-     - Napájecí napětí zvolené jednotky: `...`
-     - Jak je vyřešeno odesílání dat na dispečink: `...`
-     - Odkaz na technický list (datasheet): `...`
-     - Odkazy na další použité zdroje: `...`
+* **Celkem bez rezervy:** 9 signálů
+* **Celkem po započtení minimálně 20% rezervy:** 14 signálů
 
-3. **Technické ověření z datasheetu:**
-   - Zvládá zvolená jednotka garantovaný provoz při -20 °C? Doložte údaj z datasheetu: `...`
-   - Jakým způsobem spínáte cívku stykače 230 V AC (reléový výstup jednotky přímo, nebo přes pomocné mezilehlé relé)? Zdůvodněte: `...`
+---
 
-4. **Krytí rozváděče:**
-   - Jaké minimální krytí **IP skříně** zvolíte? Jak v rozváděči zajistíte provoz v mrazech -20 °C a v letních vedrech?
-     - Zvolené krytí rozváděče: `...`
-     - Teplotní management skříně: `...`
+## 2. Výběr hardwaru z katalogu výrobce
 
-> **Kritéria hodnocení úlohy 4 (bodování a známka):**
-> - :bangbang: **Správnost I/O bilance a dimenzování (30 %):** Správný součet všech signálů, korektní rozlišení reléových vs. tranzistorových výstupů a správné započtení rezervy min. 20 %.
-> - :bangbang: **Reálnost výběru a kompatibilita HW (40 %):** Zvolený přístroj skutečně existuje na trhu, konfigurace plně pokrývá všechny vstupy/výstupy (včetně analogů 4–20 mA a 0–10 V) a komunikaci.
-> - :bangbang: **Posouzení provozních podmínek a instalace (30 %):** Správná volba krytí rozváděče (min. IP65), vyřešení vytápění/ventilace pro mráz a spolehlivé galvanické oddělení výkonových akčních členů.
+### Přehled zvoleného hardwaru
+
+| Zařízení | Objednací číslo (Order Code) | Funkce |
+| :--- | :--- | :--- |
+| **Siemens SIMATIC S7-1200 CPU 1214C DC/DC/RLY** | `6ES7214-1HG40-0XB0` | Hlavní CPU, integrované DI, reléové DO, AI, Ethernet |
+| **SM 1222, 8× DO 24 V DC** | `6ES7222-1BF32-0XB0` | Rozšiřující tranzistorové digitální výstupy pro maják |
+| **SM 1231, 4× AI** | `6ES7231-5ND32-0XB0` | Rozšiřující analogové vstupy (proudová smyčka 4–20 mA) |
+| **SM 1232, 2× AO** | `6ES7232-4HB32-0XB0` | Rozšiřující analogové výstupy (0–10 V pro frekvenční měnič) |
+| **Napájecí zdroj** | *Průmyslový standard 24 V DC* | Napájení PLC, čidel a akčních členů |
+
+### Závěr výběru
+Navržená sestava plně pokrývá požadované digitální i analogové signály včetně minimálně 20% rezervy. CPU 1214C zajišťuje základní logiku a Ethernet komunikaci, rozšiřující moduly doplňují potřebné proudové vstupy, analogové výstupy a tranzistorové spínání.
+
+---
+
+## 4. Technické ověření z datasheetu
+
+* **Zvládá zvolená jednotka garantovaný provoz při -20 °C?**
+  * **Ano, zvládá.** Dle oficiálního technického listu (datasheetu) řady Siemens SIMATIC S7-1200 je přípustná teplota okolního prostředí při horizontální montáži v rozmezí **-20 °C až +60 °C** (resp. do +50 °C při vertikální). Dolní hranice -20 °C tedy vyhovuje zadaným podmínkám.
+* **Jakým způsobem spínáte cívku stykače 230 V AC?**
+  * **Přes pomocná mezilehlá relé (interface relays).** Přestože reléové výstupy PLC fyzicky umí spínat 230 V AC, u induktivních zátěží (cívky stykačů) dochází při rozpínání k elektrickému oblouku a opalování kontaktů. Použitím externích mezilehlých relé chráníme interní výstupy PLC před zničením, zajistíme galvanické oddělení a prodloužíme životnost celé sestavy.
+
+---
+
+## 5. Krytí rozváděče a teplotní management
+
+* **Zvolené krytí rozváděče:**
+  * Minimálně **IP65** (prachotěsné a chráněné proti tryskající vodě ze všech směrů). Vzhledem k umístění ve venkovním nekrytém terénu a vystavení dešti je krytí IP65 nutným minimem. Doporučuje se oceloplechový nebo nerezový rozváděč s okapničkou.
+* **Teplotní management skříně:**
+  * Pro zvládnutí extrémního teplotního rozmezí **-20 °C až +45 °C** (a vlivu slunečního svitu) je nutné osadit aktivní prvky:
+    1. **Ochrana proti mrazu (-20 °C):** Skříňové topné těleso (vyhřívání) s termostatem, které při poklesu vnitřní teploty pod +5 °C začne topit a zabrání tvorbě kondenzace (rosného bodu) na deskách elektroniky.
+    2. **Ochrana proti letním vedrům (+45 °C venku):** Chladicí ventilátor s filtrem (případně průmyslová klimatizace do rozváděčů), který zajistí nucenou výměnu vzduchu a udrží vnitřní teplotu v bezpečné provozní zóně pod +60 °C.
+
 
 > :key: **Vysvětlení pojmů a odborné zdroje:**
 > - **Proudová smyčka 4–20 mA:** Průmyslový standard pro přenos analogových signálů ze senzorů. Výhodou oproti napěťovému signálu 0–10 V je vysoká odolnost proti elektromagnetickému rušení, nezávislost na odporu dlouhého vedení a detekce přetržení vodiče (pokud je proud roven 0 mA, jde o poruchu vedení – tzv. živá nula / live zero).
@@ -247,22 +187,7 @@ Jste v roli projektanta automatizace. Zákazník poptává zhotovení řízení 
 > - **Galvanické oddělení:** Elektrické oddělení dvou elektrických obvodů (např. pomocí optočlenů nebo relé), které zabraňuje přenosu rušení, rozdílům zemních potenciálů a chrání citlivé vstupy řídicí jednotky před zničením přepětím.
 > - **Bezpotenciálový kontakt** (označovaný také jako **dry contact**) je elektrický kontakt, který sám o sobě nemá žádné vlastní napětí ani neposkytuje žádný proud. Funguje čistě jako mechanický nebo elektronický spínač (jako klasický vypínač na zdi), který pouze spojí nebo rozpojí dva vodiče v externím obvodu.
 
-<details>
-<summary> :bulb: Tip pro výběr modulů: </summary>
-<p>Pozor na analogové vstupy: Základní kompaktní jednotky (např. LOGO! nebo S7-1200) mívají integrované analogové vstupy pouze pro napětí 0–10 V. Vstupní signál 4–20 mA ze sondy vyžaduje buď speciální rozšiřující modul pro proudové signály, nebo zařazení přesného paralelního odporu 500 Ω (převod 4–20 mA na 2–10 V).</p>
-</details>
-
-:star2: **Bonusová otázka k úloze 4:**
-Proč se u čerpadel v čistírnách odpadních vod a jímkách striktně upřednostňuje měření hladiny pomocí proudového signálu 4–20 mA před napěťovým signálem 0–10 V a proč se do jímky nepoužívá ultrazvukový senzor, pokud v ní vzniká hustá pěna?
-
-*Vaše odpověď:*
-`...`
-
----
-
-### 5. Technický audit a oponentura nevhodného návrhu
-
-*Časová dotace: 20–25 minut | :bangbang: Klasifikovaná inženýrská úloha na známky*
+# 5. Technický audit a oponentura nevhodného návrhu
 
 Jako vedoucí inženýr jste převzal projekt po nezkušeném brigádníkovi, který navrhl řízení automatizovaného tvářecího a lisovacího stroje v prašné kovářské dílně následovně:
 - **Řídicí deska:** Běžná vývojová deska **Arduino Uno (Rev3)** s mikrokontrolérem ATmega328P.
@@ -271,46 +196,28 @@ Jako vedoucí inženýr jste převzal projekt po nezkušeném brigádníkovi, kt
 - **Spínání zátěže:** 4kanálový hobby reléový modul z čínského e-shopu propojený s Arduinem tenkými nepájenými vodiči (DuPont propojky). Modul přímo spíná 400V ventily hydrauliky.
 - **Bezpečnost (Safety):** Nouzové stop tlačítko (E-Stop) je zapojeno přímo do digitálního pinu D2 Arduina jako softwarové přerušení (interrupt), které v kódu nastaví výstupy na `LOW`.
 
-#### Váš úkol:
+---
 
-1. **Zpracujte písemný audit rizik (minimálně 4 fatální technická selhání):**
-   Vyplňte protokol o zjištěných vadách a popište konkrétní fyzikální mechanismus, jak daná chyba způsobí havárii stroje či ohrožení lidského života:
+## 1. Písemný audit rizik
 
 | Oblast auditu | Zjištěná vada v amatérském návrhu | Fyzikální mechanismus selhání (proč to selže) | Následek pro stroj nebo obsluhu |
 | :--- | :--- | :--- | :--- |
-| **Elektromagnetická kompatibilita (EMC)** | `...` | Napěťové špičky z indukční zátěže hydraulických ventilů způsobí restart MCU... | `...` |
-| **Mechanická a teplotní odolnost** | PLA plast a montáž na těleso lisu | `...` | `...` |
-| **Konektivita a propojení vodičů** | DuPont propojovací kabely bez aretace | `...` | `...` |
-| **Funkční bezpečnost (Safety)** | Nouzový stop řešený softwarově v čipu | `...` | `...` |
-
-2. **Návrh profesionálního nápravného řešení:**
-   - Navrhněte, jakými certifikovanými průmyslovými komponenty tento celek nahradíte při zachování minimálního rozpočtu:
-     - *Náhrada řídicí jednotky:* `...` *(např. certifikované průmyslové programovatelné relé s montáží na DIN lištu a krytím)*
-     - *Náhrada napájecího zdroje:* `...` *(např. stabilizovaný průmyslový zdroj 24 V DC na DIN lištu s ochranou proti přepětí)*
-     - *Způsob zapojení bezpečnostního okruhu (Safety):* Jak musí být podle norem zapojeno tlačítko Emergency Stop (E-Stop)? Smí být spoléháno pouze na software mikrokontroléru? Zdůvodněte: `...`
-
-> **Kritéria hodnocení úlohy 5 (bodování a známka):**
-> - :bangbang: **Odborná úroveň identifikace závad (35 %):** Přesná technická terminologie (např. elektromagnetická indukce, absence odrušovacích varistorů, skelný přechod PLA plastu při 60 °C, studené spoje a vyklepání konektorů vibracemi).
-> - :bangbang: **Pochopení norem funkční bezpečnosti Safety (35 %):** Znalost základního principu bezpečnosti strojních zařízení – nouzové zastavení musí být řešeno hardwarově přes certifikované bezpečnostní relé s nuceně vedenými kontakty, nikoliv pouhým softwarovým vstupem MCU.
-> - :bangbang: **Kvalita a realizovatelnost nápravného řešení (30 %):** Návrh odpovídá robustní průmyslové praxi s montáží do oceloplechového rozváděče na DIN lištu.
-
-> :key: **Vysvětlení pojmů a odborné zdroje:**
-> - **Funkční bezpečnost (Safety) vs. Kybernetická bezpečnost (Security):** *Safety* (dle ČSN EN ISO 13849-1) zajišťuje, že strojní zařízení nezpůsobí úraz člověku ani při vnitřní poruše řídicího systému (využívá redundantní obvody, bezpečnostní relé, optické závory, kategorii spolehlivosti PL a až PL e / SIL 3). *Security* řeší ochranu dat a systému před úmyslným napadením zvenčí (hackeři, malware).
-> - **EMC (Elektromagnetická kompatibilita):** Schopnost zařízení spolehlivě pracovat v prostředí s elektromagnetickým rušením (odolnost / imunita) a současně nezpůsobovat nepřípustné rušení jiným zařízením (emise).
-> 	Elektromagnetická kompatibilita. *Wikipedie: Otevřená encyklopedie* [online]. San Francisco (CA): Wikimedia Foundation, 2023, 2023-11-20 [cit. 2026-09-17]. Dostupné z: https://cs.wikipedia.org/wiki/Elektromagnetick%C3%A1_kompatibilita
-
-<details>
-<summary> :bulb: Tip k bezpečnostnímu okruhu (Safety): </summary>
-<p>Základní pravidlo bezpečnosti: <strong>Software může selhat, zacyklit se nebo zamrznout.</strong> Bezpečnostní okruh nouzového zastavení (červený hřib) musí být vždy dvoukanálový, zapojený do hardwarového bezpečnostního relé (např. Pilz, Schneider Preventa, Siemens SIRIUS), které odpojí silové napájení stykačů ventilů přímo na hardwarové úrovni nezávisle na procesoru!</p>
-</details>
-
-:star2: **Bonusová otázka k úloze 5:**
-Proč hobby reléové moduly s optočleny určené pro Arduino v průmyslovém rozváděči často shoří nebo způsobí trvalé sepnutí zátěže (tzv. přivaření kontaktů), i když jmenovitý proud relé je 10 A a cívka stykače odebírá jen 0,5 A?
-
-*Vaše odpověď:*
-`...`
+| **Elektromagnetická kompatibilita (EMC)** | Absence odrušovacích členů, galvanického oddělení na reléovém modulu a použití nestíněné kabeláže. | Indukční špičky (*zpětné EMF* při vypnutí cívek hydraulických ventilů a motorů) generují vysokofrekvenční rušení, které proniká do napájení a I/O pinů Arduina. | Zmrazení, nekontrolovaný restart mikrokontroléru (MCU) nebo náhodné sepnutí/rozepnutí ventilů za provozu. |
+| **Mechanická a teplotní odolnost** | PLA plastová krabička vytištěná na 3D tiskárně přišroubovaná přímo na těleso vibrujícího lisu. | PLA má nízkou teplotu skelného přechodu (cca 60 °C). V kombinaci s provozním teplem lisu a neustálými mechanickými vibracemi dochází k měknutí plastu, deformaci, povolení spojů a únavovému selhání materiálu. | Rozpad krabičky, obnažení živých částí 230V/400V pod napětím a riziko smrtelného úrazu elektrikáře či obsluhy elektrickým proudem. |
+| **Konektivita a propojení vodičů** | Použití propojovacích vodičů typu DuPont bez jakékoliv mechanické aretace v prašném prostředí. | DuPont konektory spoléhají čistě na tření. V kombinaci s vibracemi lisu a prachem v kovářské dílně dochází k oxidaci kontaktů a postupnému vyklepání vodičů. | Vznik přechodových odporů, přerušení signálů, falešné stavy na vstupech a nekontrolované chování stroje. |
+| **Funkční bezpečnost (Safety)** | Nouzové stop tlačítko (E-Stop) zapojené pouze jako softwarový přerušovač do Arduina. | Software může selhat, zacyklit se, zamrznout kvůli EMC rušení nebo zhasnout při výpadku napájení dřív, než stihne provést obslužný kód. MCU negarantuje deterministickou hardwarovou reakci dle norem pro bezpečnost strojů. | Selhání nouzového zastavení v kritické situaci, kdy obsluha potřebuje okamžitě zastavit lis, což může vést k těžkému úrazu končetin. |
 
 ---
+
+## 2. Návrh profesionálního nápravného řešení
+
+* **Náhrada řídicí jednotky:** 
+  Průmyslové kompaktní PLC s montáží na DIN lištu v uzavřeném oceloplechovém rozváděči (např. *Siemens LOGO! 24RCE* nebo *Schneider Electric Modicon M221*), které disponuje robustním galvanickým oddělením, šroubovými svorkami a průmyslovou certifikací.
+* **Náhrada napájecího zdroje:** 
+  Průmyslový spínaný zdroj 24 V DC na DIN lištu s ochranou proti zkratu a přepětí (např. *Siemens SITOP*).
+* **Způsob zapojení bezpečnostního okruhu (Safety):** 
+  Tlačítko E-Stop (dvoukanálové s nuceně vedenými kontakty) musí být zapojeno do **certifikovaného bezpečnostního relé** (např. *Pilz PNOZ* nebo *Siemens SIRIUS*), které na hardwarové úrovni odpojí napájení silových akčních členů (ventilů/stykačů) nezávisle na stavu procesoru PLC. Softwarové řešení nesmí být jediným prvkem bezpečnosti.
+
 
 ### 6. Rozšiřující inženýrská výzva: TCO a životní cyklus v automatizaci
 
